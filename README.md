@@ -90,6 +90,8 @@ Because `media/` is large (several hundred MB), uploads are slow. Keep this in m
 
 [Deploy to Azure App Service](.github/workflows/deploy-azure.yml) runs on every push to `main`, or manually from the repository's Actions tab on `main`. It installs dependencies with Node.js 22, runs `npm test`, and ZIP-deploys the runtime files, `public/`, and `media/` to the existing `olivialenssens` app in resource group `olivia`. Tests and local dependencies are excluded from the package; Azure installs production dependencies using `.deployment`. No infrastructure or app settings are changed.
 
+The deployment ZIP contains an empty `.env` so the Node start command can run; production configuration continues to come from Azure App Settings. Local `.env` contents are never packaged.
+
 Deployments are serialized without cancelling an active deployment. After deployment, the workflow checks all six language pages on both public hostnames and compares the deployed CSS/JavaScript with the checked-out files. A failed test, deployment, or live check fails the workflow.
 
 #### One-time passwordless Azure authentication setup
