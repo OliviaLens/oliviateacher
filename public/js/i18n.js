@@ -103,7 +103,7 @@
             'services.core': 'Core Programme', 'services.features': 'Vaganova method foundation · Small groups · Tailored progression',
             'services.prepro.title': 'Pre-Professional<br>Ballet Classes',
             'services.prepro.body': 'Structured classical technique within the AFJD Dance-Studies program in Lausanne — designed for students committed to a professional career in dance. Classes focus on placement, musicality, coordination, and artistry, preparing students for auditions, competitions, and the stage.',
-            'services.learn': 'Learn more', 'services.private.title': 'Ballet Private Classes',
+            'services.learn': 'Learn more', 'services.private.title': 'Private Ballet Classes',
             'services.private.body': 'One-to-one coaching entirely dedicated to you. Whether you need to polish technique, prepare a variation for an audition or competition, or simply receive personalised feedback — private sessions offer focused progress and attention to your specific needs and goals.',
             'services.book': 'Book a session', 'services.conditioning.title': 'Barre, Pilates &amp; Stretching',
             'services.conditioning.body': 'Body conditioning classes grounded in dancer-specific wellness principles. Drawing from the <em>Healthy Dancer</em> methodology, these sessions develop strength, flexibility, alignment, and injury prevention — suitable for dancers of all levels and complementary to any training programme.',
