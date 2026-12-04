@@ -54,8 +54,6 @@ jobs:
           zip -q -r "$RUNNER_TEMP/oliviateacher.zip" \
             server.js seo.js analytics.js package.json package-lock.json .deployment \
             public media -x '*/.DS_Store'
-          : > "$RUNNER_TEMP/.env"
-          zip -q -j "$RUNNER_TEMP/oliviateacher.zip" "$RUNNER_TEMP/.env"
           unzip -tq "$RUNNER_TEMP/oliviateacher.zip"
 
       - name: Sign in to Azure with OIDC

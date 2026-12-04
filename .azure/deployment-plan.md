@@ -59,6 +59,10 @@ Deploy the existing Olivia Lenssens website to the Azure App Service web app `ol
 - Deployment package `.azure/deploy-package.zip` contained app, package manifests, public assets, and media; excluded `.git`, `node_modules`, and `.azure`. It was removed after successful deployment.
 
 ## All validation checks pass
+- Current deployment repair: make the production Node startup tolerate Oryx not retaining `.env` during remote build, while keeping production configuration in App Settings.
+- [x] Core validation: verified the authenticated subscription and existing app target; `npm test`, syntax checks, and deployment-ZIP integrity/startup verification passed. Bicep build, validate, and what-if are not applicable because this is a code-only Zip Deploy with no infrastructure templates.
+- [x] Docker build: not applicable; this App Service deployment does not use a container image.
+- [x] Azure Policy validation: not applicable; no Azure resources or policies are being changed.
 - Current update: redeploy the current application with Google Tag Manager and its multilingual Consent Mode v2 banner, preserving SEO, Pilates content, and media. Retain the existing subscription, runtime, and configuration, including the configured `GTM_ID`.
 - Current AZCLI validation: verify CLI authentication and existing target, syntax and local HTTP behavior, and deployment ZIP integrity. Infrastructure build, validate, what-if, Docker, and new-resource policy checks are not applicable to this code-only update.
 - [x] Confirm authenticated Azure CLI subscription is `bernard` and target remains `olivialenssens` in resource group `olivia`.
@@ -71,7 +75,21 @@ Deploy the existing Olivia Lenssens website to the Azure App Service web app `ol
 - [x] Analytics release build verification: confirm directly served Node application starts and all locale/SEO routes work; no separate build stage exists.
 - [x] Analytics release container, policy, and static RBAC checks: no Dockerfile, IaC, provisioning, runtime changes, or access-assignment changes apply.
 
+## Role Assignment Verification
+- Status: Not applicable.
+- No Bicep/Terraform files or managed-identity role assignments are part of this existing App Service Zip Deploy. No access assignments will be changed.
+
 ## 7. Validation Proof
+App Service startup repair validated at `2026-12-04T14:18:43Z`.
+- Azure CLI confirmed subscription `bernard` (`c476af32-5c52-4fdb-8470-d089bf32a351`), target app `olivialenssens` in resource group `olivia`, state `Running`, expected hostnames, and runtime `NODE|22-lts`. App Settings names confirm the existing `GTM_ID` and SMTP/contact configuration are present; values were not read or changed.
+- The first deployment attempt (`1eb415c5-6618-4226-b220-2b30180eb203`) built successfully but the App Service startup log still reported `node: .env: not found`; Oryx did not retain the empty `.env` from the ZIP. That attempt did not start the app successfully.
+- `npm test`: all 69 tests passed. `node --check` passed for the server/runtime and browser scripts; `git diff --check` passed. Node 22.22.1 supports `--env-file-if-exists`.
+- Rebuilt the workflow's explicit-file ZIP without `.env`; `unzip -tq` passed. The 68-entry, 422.8 MiB archive includes the runtime and media while excluding `.env`, dependencies, Git metadata, and `.azure` plan artifacts.
+- Extracted package startup passed with no `.env`, using Azure-style `GTM_ID`; root rendered the configured test container and `/fr/` returned HTTP 200 with `lang="fr-CH"`.
+- Redeployed the corrected package to the existing App Service; the user confirmed the site is up and running. The existing runtime, app settings, infrastructure, and role assignments were not changed.
+- No infrastructure, Docker, policy, role-assignment, app-setting, or runtime changes apply. Existing App Service diagnostic utility could not list deployments because this installed Azure CLI does not recognize `az webapp deployment list`; app configuration and settings-name checks succeeded.
+- No infrastructure, Docker, policy, role-assignment, app-setting, or runtime changes apply. Existing App Service diagnostic utility could not list deployments because this installed Azure CLI does not recognize `az webapp deployment list`; app configuration and settings-name checks succeeded.
+
 Google Tag Manager and consent release validated at `2026-11-04T15:31:25Z`.
 - `npm test`: all 69 tests passed, including analytics disabled/enabled rendering, all consent translations, default consent, stored choices, SEO endpoints, canonical redirects, compression, and cache behavior.
 - `node --check` passed for `server.js`, `seo.js`, `analytics.js`, and `public/js/main.js`, `public/js/i18n.js`, `public/js/consent.js`; `git diff --check` passed.
